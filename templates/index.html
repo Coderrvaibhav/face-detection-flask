@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Face Detection App</title>
+
+    <!-- connect CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Face Detection App</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <br>
+        <button type="submit">Detect Face</button>
+    </form>
+
+    {% if result %}
+        <h2>Result</h2>
+        <img src="{{ result }}" class="result-img">
+    {% endif %}
+
+</div>
+
+</body>
+</html>
